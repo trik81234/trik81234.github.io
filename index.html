@@ -27,12 +27,12 @@
     <!-- Header Bar điều hướng vai trò -->
     <nav
         class="sticky top-0 z-20 border-b border-neutral-200 dark:border-neutral-800 bg-white/80 dark:bg-neutral-800/80 backdrop-blur print:hidden">
-        <div class="max-w-5xl mx-auto px-6 sm:px-10 h-14 flex items-center justify-between gap-4">
+        <div class="max-w-5xl mx-auto px-4 sm:px-10 h-14 flex items-center justify-between gap-3">
             <a href="/index.html" class="inline-flex items-center shrink-0">
                 <img src="Futuristic Metallic MTRI Logo.png" alt="MTRI Logo"
-                    class="h-14 w-auto object-contain shrink-0" />
+                    class="h-10 md:h-14 w-auto object-contain shrink-0" />
             </a>
-            <div class="flex items-center text-sm h-full">
+            <div class="hidden md:flex items-center text-sm h-full">
                 <!-- Testing Dropdown -->
                 <div class="relative group h-full flex items-center" id="testing-dropdown">
                     <button type="button" id="testing-dropdown-btn" aria-haspopup="menu" aria-expanded="false"
@@ -106,17 +106,78 @@
                         class="nav-underline pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-sky-500 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
                 </button>
             </div>
+
+            <div class="relative md:hidden h-full flex items-center" id="mobile-nav">
+                <button type="button" id="mobile-nav-btn" aria-haspopup="menu" aria-expanded="false"
+                    aria-label="Mở menu điều hướng"
+                    class="relative group h-full inline-flex items-center gap-2 px-3 text-sm font-medium transition-colors">
+                    <span id="mobile-nav-title">Web</span>
+                    <svg id="mobile-nav-chevron" class="w-4 h-4 shrink-0 transition-transform duration-150"
+                        fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                    </svg>
+                    <span
+                        class="nav-underline pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-sky-500 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
+                </button>
+                <div id="mobile-nav-menu" role="menu" aria-label="Chọn lĩnh vực"
+                    class="hidden absolute right-0 top-full pt-2 w-56 z-30">
+                    <div
+                        class="rounded-lg border border-neutral-200 dark:border-neutral-700 bg-background shadow-md p-1.5 space-y-1">
+                        <button type="button" role="menuitemradio" aria-checked="false" data-role="internship"
+                            class="role-btn mobile-role-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
+                            <span class="item-title flex-1 min-w-0 text-sm font-medium">Internship</span>
+                            <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
+                                fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-role="agentic-test"
+                            class="role-btn mobile-role-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
+                            <span class="item-title flex-1 min-w-0 text-sm font-medium">Agentic Testing</span>
+                            <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
+                                fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </button>
+                        <div class="border-t border-neutral-200 dark:border-neutral-700 my-1"></div>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-role="web"
+                            class="role-btn mobile-role-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
+                            <span class="item-title flex-1 min-w-0 text-sm font-medium">Web</span>
+                            <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
+                                fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-role="game"
+                            class="role-btn mobile-role-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
+                            <span class="item-title flex-1 min-w-0 text-sm font-medium">Game</span>
+                            <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
+                                fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-role="wordpress"
+                            class="role-btn mobile-role-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
+                            <span class="item-title flex-1 min-w-0 text-sm font-medium">WordPress</span>
+                            <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
+                                fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
     </nav>
 
     <!-- Khung CV cố định bên ngoài -->
-    <main class="max-w-5xl mx-auto px-6 py-10 sm:px-10 sm:py-12">
+    <main class="max-w-5xl mx-auto px-4 py-8 sm:px-10 sm:py-12">
 
         <!-- Phần đầu cố định (Chỉ thay đổi tên vai trò) -->
         <header
             class="pb-7 border-b border-neutral-200 dark:border-neutral-800 flex flex-col md:flex-row md:items-start md:justify-between gap-5">
             <div>
-                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">HOÀNG MINH TRÍ</h1>
+                <h1 class="text-2xl sm:text-4xl font-bold tracking-tight">HOÀNG MINH TRÍ</h1>
                 <p id="cv-role-title" class="text-base sm:text-2xl font-medium text-sky-500 mt-1"></p>
             </div>
 
@@ -150,7 +211,7 @@
                 </a>
 
                 <a href="mailto:mtridev352@gmail.com"
-                    class="inline-flex items-center gap-2 text-foreground hover:text-sky-500 hover:underline transition-colors">
+                    class="inline-flex min-w-0 items-center gap-2 break-all text-foreground hover:text-sky-500 hover:underline transition-colors">
                     <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2"
                         viewBox="0 0 24 24">
                         <rect width="20" height="16" x="2" y="4" rx="2" />
@@ -629,6 +690,12 @@
         const dropdownChevron = document.getElementById('testing-chevron');
         const navTabs = document.querySelectorAll('.nav-tab');
         const dropdownItems = document.querySelectorAll('.dropdown-item');
+        const mobileNavWrapper = document.getElementById('mobile-nav');
+        const mobileNavBtn = document.getElementById('mobile-nav-btn');
+        const mobileNavTitle = document.getElementById('mobile-nav-title');
+        const mobileNavMenu = document.getElementById('mobile-nav-menu');
+        const mobileNavChevron = document.getElementById('mobile-nav-chevron');
+        const mobileRoleItems = document.querySelectorAll('.mobile-role-item');
         const roleButtons = document.querySelectorAll('.role-btn');
 
         const roleTitleEl = document.getElementById('cv-role-title');
@@ -665,6 +732,18 @@
             dropdownBtn.setAttribute('aria-expanded', 'false');
         }
 
+        function openMobileNav() {
+            mobileNavMenu.classList.remove('hidden');
+            mobileNavChevron.classList.add('rotate-180');
+            mobileNavBtn.setAttribute('aria-expanded', 'true');
+        }
+
+        function closeMobileNav() {
+            mobileNavMenu.classList.add('hidden');
+            mobileNavChevron.classList.remove('rotate-180');
+            mobileNavBtn.setAttribute('aria-expanded', 'false');
+        }
+
         dropdownWrapper.addEventListener('mouseenter', openDropdown);
         dropdownWrapper.addEventListener('mouseleave', closeDropdown);
 
@@ -673,13 +752,22 @@
             dropdownMenu.classList.contains('hidden') ? openDropdown() : closeDropdown();
         });
 
+        mobileNavBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobileNavMenu.classList.contains('hidden') ? openMobileNav() : closeMobileNav();
+        });
+
         document.addEventListener('click', (e) => {
             if (!dropdownWrapper.contains(e.target)) closeDropdown();
+            if (!mobileNavWrapper.contains(e.target)) closeMobileNav();
         });
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && !dropdownMenu.classList.contains('hidden')) {
                 closeDropdown();
+            }
+            if (e.key === 'Escape' && !mobileNavMenu.classList.contains('hidden')) {
+                closeMobileNav();
             }
         });
 
@@ -883,10 +971,18 @@
                 setDropdownItemActive(btn, btn.dataset.role === roleKey);
             });
 
+            mobileRoleItems.forEach((btn) => {
+                setDropdownItemActive(btn, btn.dataset.role === roleKey);
+            });
+            const activeMobileItem = document.querySelector(`.mobile-role-item[data-role="${roleKey}"]`);
+            mobileNavTitle.textContent = activeMobileItem.querySelector('.item-title').textContent.trim();
+            setNavTabActive(mobileNavBtn, true);
+
             const isTesting = roleKey === 'internship' || roleKey === 'agentic-test';
             setNavTabActive(dropdownBtn, isTesting);
 
             closeDropdown();
+            closeMobileNav();
         }
 
         roleButtons.forEach((btn) => {
