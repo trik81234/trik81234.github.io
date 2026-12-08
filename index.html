@@ -929,20 +929,20 @@
                 roleTitle: 'IoT Developer',
                 skills: `
             <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
-                <h3 class="font-semibold mb-1">Phần cứng &amp; Firmware</h3>
+                <h3 class="font-semibold mb-1">Hardware & firmware</h3>
                 <p class="leading-relaxed">ESP32, Arduino C++, cảm biến vân tay AS608 giao tiếp UART.</p>
             </div>
             <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
-                <h3 class="font-semibold mb-1">Frontend quản lý</h3>
-                <p class="leading-relaxed">Giao diện quản lý, tạo lượt đăng ký vân tay và mở phiên điểm danh.</p>
+                <h3 class="font-semibold mb-1">Frontend</h3>
+                <p class="leading-relaxed">Giao diện quản lý lớp học cho giáo viên, tạo lượt đăng ký vân tay và mở phiên điểm danh.</p>
             </div>
             <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
-                <h3 class="font-semibold mb-1">Kết nối &amp; dữ liệu</h3>
-                <p class="leading-relaxed">Wi-Fi, REST API, HTTPClient, ArduinoJson, đồng bộ thời gian NTP.</p>
+                <h3 class="font-semibold mb-1">Kết nối và dữ liệu</h3>
+                <p class="leading-relaxed">Wi-Fi, REST API, HTTPClient, ArduinoJson, Network Time Protocol.</p>
             </div>
             <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
-                <h3 class="font-semibold mb-1">Lưu trữ &amp; giao tiếp người dùng</h3>
-                <p class="leading-relaxed">Preferences/NVS lưu hàng đợi, LCD I2C hiển thị trạng thái, nút chuyển chế độ và buzzer.</p>
+                <h3 class="font-semibold mb-1">Giao tiếp người dùng</h3>
+                <p class="leading-relaxed">LCD I2C hiển thị trạng thái, nút chuyển chế độ và buzzer.</p>
             </div>
         `,
                 experienceHeading: 'Dự án IoT',
@@ -962,7 +962,7 @@
                 </button>
                 <div class="space-y-2 text-sm leading-relaxed text-justify">
                     <p><span class="font-semibold">Thiết bị:</span> Kết nối ESP32 với cảm biến AS608 qua UART; LCD I2C, nút bấm và buzzer hỗ trợ thao tác, báo trạng thái và lỗi.</p>
-                    <p><span class="font-semibold">Frontend quản lý:</span> Giao diện tạo lượt đăng ký vân tay và mở phiên điểm danh; server chuyển yêu cầu đăng ký và thông tin buổi học tới thiết bị ESP32.</p>
+                    <p><span class="font-semibold">Frontend:</span> Giao diện quản lý lớp học cho giáo viên, tạo lượt đăng ký vân tay và mở phiên điểm danh; server chuyển yêu cầu đăng ký và thông tin buổi học tới thiết bị ESP32.</p>
                     <p><span class="font-semibold">Đăng ký vân tay:</span> Thiết bị lấy lượt đăng ký đang chờ từ server, quét ngón tay hai lần để tạo mẫu và gửi kết quả qua REST API.</p>
                     <p><span class="font-semibold">Điểm danh:</span> Tải danh sách mẫu theo buổi, nhận diện slot vân tay, ánh xạ sang sinh viên; lưu thời điểm quét UTC và phân loại đúng giờ/trễ. Ngăn ghi nhận trùng trong cùng buổi.</p>
                     <p><span class="font-semibold">Độ tin cậy:</span> Lưu lượt quét và mẫu chờ gửi vào NVS; gom dữ liệu theo buổi, thử gửi lại khi mạng/server lỗi và chỉ xóa hàng đợi sau khi server xác nhận.</p>
@@ -991,9 +991,9 @@ bool late = scanned &gt;= attendanceBatch.closesAt;
                 </div>
                 <div style="font-size: 12px; line-height: 1.55; text-align: justify; display: flex; flex-direction: column; gap: 6px;">
                     <p style="margin: 0;"><strong>Thiết bị:</strong> ESP32, cảm biến vân tay AS608 (UART), LCD I2C, nút bấm và buzzer.</p>
-                    <p style="margin: 0;"><strong>Frontend quản lý:</strong> Tạo lượt đăng ký vân tay, mở phiên điểm danh; server chuyển yêu cầu và dữ liệu buổi học đến ESP32.</p>
-                    <p style="margin: 0;"><strong>Đăng ký &amp; điểm danh:</strong> Lấy lượt đăng ký từ REST API, quét hai lần tạo mẫu; tải danh sách mẫu theo buổi, nhận diện sinh viên và ghi nhận thời điểm UTC cùng trạng thái đúng giờ/trễ. Chặn điểm danh trùng.</p>
-                    <p style="margin: 0;"><strong>Độ tin cậy:</strong> Dùng Wi-Fi, HTTPClient, ArduinoJson và NTP; lưu hàng đợi vào Preferences/NVS, gửi lại khi lỗi mạng và chỉ xóa dữ liệu khi server xác nhận.</p>
+                    <p style="margin: 0;"><strong>Frontend:</strong>Giao diện quản lý lớp học cho giáo viên. Tạo lượt đăng ký vân tay, mở phiên điểm danh; server chuyển yêu cầu và dữ liệu buổi học đến ESP32.</p>
+                    <p style="margin: 0;"><strong>Đăng ký và điểm danh:</strong> Lấy lượt đăng ký từ REST API, quét hai lần tạo mẫu; tải danh sách mẫu theo buổi, nhận diện sinh viên và ghi nhận thời điểm UTC cùng trạng thái đúng giờ/trễ. Chặn điểm danh trùng.</p>
+                    <p style="margin: 0;"><strong>Độ tin cậy:</strong> Dùng Wi-Fi, HTTPClient, ArduinoJson và NTP; lưu hàng đợi vào NVS, gửi lại khi lỗi mạng và chỉ xóa dữ liệu khi server xác nhận.</p>
                     <pre style="white-space: pre; overflow: hidden; border: 1px solid #e5e5e5; background: #f9fafb; padding: 8px; font-size: 9px; line-height: 1.35; margin: 2px 0 0 0;"><code>if (finger.getImage() != FINGERPRINT_OK) return;
 if (finger.image2Tz(1) != FINGERPRINT_OK ||
     finger.fingerFastSearch() != FINGERPRINT_OK) return;
