@@ -495,6 +495,25 @@
         </button>
     </div>
 
+    <!-- Modal xem tài liệu PDF IoT -->
+    <div id="iot-pdf-modal" role="dialog" aria-modal="true" aria-labelledby="iot-pdf-modal-title"
+        class="hidden fixed inset-0 z-50 bg-neutral-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 print:hidden">
+        <div class="flex h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg border border-neutral-700 bg-white shadow-xl dark:bg-neutral-900">
+            <div class="flex shrink-0 items-center justify-between gap-4 border-b border-neutral-200 px-4 py-3 dark:border-neutral-700">
+                <h2 id="iot-pdf-modal-title" class="font-semibold">Tài liệu dự án IoT</h2>
+                <button type="button" id="iot-pdf-modal-close-btn" aria-label="Đóng tài liệu"
+                    class="rounded-full p-2 text-foreground transition-colors hover:bg-gray-100 dark:hover:bg-neutral-800">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <iframe title="Tài liệu PDF Hệ thống Điểm danh Vân tay IoT"
+                src="iot/finger-print-system-v3.2.result.pdf"
+                class="min-h-0 w-full flex-1"></iframe>
+        </div>
+    </div>
+
     <script>
         // Giữ nguyên badge khi xem trực tiếp trên web
         const badge = (text) =>
@@ -931,8 +950,16 @@
             <article class="pl-4 border-l-2 border-sky-500">
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 pb-2">
                     <h3 class="text-base font-bold">Hệ thống Điểm danh Vân tay IoT</h3>
-                    <span class="text-xs font-semibold text-sky-500 shrink-0">ESP32 · Arduino</span>
+                    <span class="text-xs font-semibold text-sky-500 shrink-0">5 thành viên</span>
                 </div>
+                <button type="button" data-open-iot-pdf aria-haspopup="dialog"
+                    class="inline-flex items-center gap-2 text-sm text-foreground hover:text-sky-500 hover:underline transition-colors w-fit mb-3">
+                    <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    </svg>
+                    <span>Xem tài liệu dự án (PDF)</span>
+                </button>
                 <div class="space-y-2 text-sm leading-relaxed text-justify">
                     <p><span class="font-semibold">Thiết bị:</span> Kết nối ESP32 với cảm biến AS608 qua UART; LCD I2C, nút bấm và buzzer hỗ trợ thao tác, báo trạng thái và lỗi.</p>
                     <p><span class="font-semibold">Frontend quản lý:</span> Giao diện tạo lượt đăng ký vân tay và mở phiên điểm danh; server chuyển yêu cầu đăng ký và thông tin buổi học tới thiết bị ESP32.</p>
@@ -960,7 +987,7 @@ bool late = scanned &gt;= attendanceBatch.closesAt;
             <article style="padding-left: 14px; border-left: 2px solid #0ea5e9;">
                 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 5px;">
                     <h3 style="font-size: 14px; font-weight: 700; margin: 0;">Hệ thống Điểm danh Vân tay IoT</h3>
-                    <span style="font-size: 11px; font-weight: 600; color: #0ea5e9;">ESP32 · Arduino</span>
+                    <span style="font-size: 11px; font-weight: 600; color: #0ea5e9;">5 thành viên</span>
                 </div>
                 <div style="font-size: 12px; line-height: 1.55; text-align: justify; display: flex; flex-direction: column; gap: 6px;">
                     <p style="margin: 0;"><strong>Thiết bị:</strong> ESP32, cảm biến vân tay AS608 (UART), LCD I2C, nút bấm và buzzer.</p>
@@ -1013,6 +1040,8 @@ bool late = scanned &gt;= attendanceBatch.closesAt;</code></pre>
         const modalCloseBtn = document.getElementById('modal-close-btn');
         const modalPrevBtn = document.getElementById('modal-prev-btn');
         const modalNextBtn = document.getElementById('modal-next-btn');
+        const iotPdfModalEl = document.getElementById('iot-pdf-modal');
+        const iotPdfModalCloseBtn = document.getElementById('iot-pdf-modal-close-btn');
 
         let currentGalleryImages = [];
         let currentModalIndex = 0;
@@ -1205,7 +1234,29 @@ bool late = scanned &gt;= attendanceBatch.closesAt;</code></pre>
             if (e.target === imageModalEl) closeImageModal();
         });
 
+        function openIotPdfModal() {
+            iotPdfModalEl.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            iotPdfModalCloseBtn.focus();
+        }
+
+        function closeIotPdfModal() {
+            iotPdfModalEl.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        experienceEl.addEventListener('click', (e) => {
+            if (e.target.closest('[data-open-iot-pdf]')) openIotPdfModal();
+        });
+        iotPdfModalCloseBtn.addEventListener('click', closeIotPdfModal);
+        iotPdfModalEl.addEventListener('click', (e) => {
+            if (e.target === iotPdfModalEl) closeIotPdfModal();
+        });
+
         document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !iotPdfModalEl.classList.contains('hidden')) {
+                closeIotPdfModal();
+            }
             if (imageModalEl.classList.contains('hidden')) return;
             if (e.key === 'Escape') closeImageModal();
             if (e.key === 'ArrowLeft') stepModal(-1);
