@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hoàng Minh Trí | Software Engineer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #17212b;
+            background: #e9eef3;
+            font-synthesis: none;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 28px 16px;
+        }
+
+        .print-button {
+            display: block;
+            margin: 0 auto 16px;
+            padding: 10px 18px;
+            border: 0;
+            border-radius: 6px;
+            background: #087eaa;
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .print-button:disabled {
+            cursor: wait;
+            opacity: .7;
+        }
+
+        .pdf-status {
+            margin: 0 auto 12px;
+            color: #17212b;
+            font-size: 10pt;
+            text-align: center;
+        }
+
+        .sheet {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 12mm;
+            background: #fff;
+            box-shadow: 0 8px 32px rgb(23 33 43 / 16%);
+        }
+
+        .cv-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 8mm;
+            padding-bottom: 6mm;
+            border-bottom: 1.5px solid #dce5eb;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 23pt;
+            letter-spacing: .02em;
+        }
+
+        .role {
+            margin: 2mm 0 0;
+            color: #087eaa;
+            font-size: 12pt;
+            font-weight: 700;
+        }
+
+        .contact {
+            display: grid;
+            align-content: center;
+            gap: 1.5mm;
+            font-size: 8.5pt;
+            text-align: right;
+        }
+
+        a {
+            color: #087eaa;
+            text-decoration: none;
+        }
+
+        .contact a,
+        .project-link {
+            text-decoration: underline;
+            text-underline-offset: 1.5px;
+        }
+
+        .contact a,
+        .project-link,
+        .project-heading h3 {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .cv-columns {
+            display: grid;
+            grid-template-columns: 61mm minmax(0, 1fr);
+            gap: 8mm;
+            padding-top: 6mm;
+        }
+
+        .cv-columns > * {
+            min-width: 0;
+        }
+
+        aside {
+            padding-right: 6mm;
+            border-right: 1px solid #dce5eb;
+        }
+
+        section+section {
+            margin-top: 8mm;
+        }
+
+        h2 {
+            margin: 0 0 3mm;
+            color: #087eaa;
+            font-size: 9pt;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 10pt;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        .stack-group+.stack-group {
+            margin-top: 4mm;
+            padding-top: 4mm;
+            border-top: 1px solid #e6edf1;
+        }
+
+        .stack-title {
+            margin-bottom: 2mm;
+            color: #087eaa;
+            font-size: 8.5pt;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+        }
+
+        .skill-group+.skill-group {
+            margin-top: 3mm;
+        }
+
+        .skill-group h3 {
+            margin-bottom: 1mm;
+            font-size: 9.5pt;
+        }
+
+        .skill-group p,
+        .education {
+            font-size: 9.5pt;
+            line-height: 1.55;
+        }
+
+        .project-copy {
+            font-size: 10pt;
+            line-height: 1.55;
+            text-align: justify;
+        }
+
+        .project {
+            padding-left: 4mm;
+            border-left: 2px solid #1496c2;
+        }
+
+        .project+.project {
+            margin-top: 8mm;
+        }
+
+        .project-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 3mm;
+            margin-bottom: 1.5mm;
+        }
+
+        .project-meta {
+            flex-shrink: 0;
+            color: #087eaa;
+            font-size: 8pt;
+            font-weight: 700;
+        }
+
+        .project-link {
+            display: inline-block;
+            margin-bottom: 2mm;
+            font-size: 9pt;
+        }
+
+        .project-copy p+p {
+            margin-top: 2mm;
+        }
+
+        .education h3 {
+            margin-bottom: 1.5mm;
+            font-size: 9pt;
+            line-height: 1.35;
+        }
+
+        .education p+p {
+            margin-top: 1mm;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        @media print {
+
+            html,
+            body {
+                width: 210mm;
+                height: 297mm;
+                margin: 0;
+                padding: 0;
+                background: #fff;
+            }
+
+            .print-button,
+            .pdf-status {
+                display: none;
+            }
+
+            .sheet {
+                width: 210mm;
+                min-height: 0;
+                height: 297mm;
+                margin: 0;
+                box-shadow: none;
+                break-after: avoid-page;
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button class="print-button" id="download-pdf-button" type="button">Lưu PDF</button>
+    <p class="pdf-status" id="pdf-status" role="status" aria-live="polite" hidden></p>
+
+    <!-- Khung CV cố định bên ngoài -->
+    <main class="sheet">
+        <header class="cv-header">
+            <div>
+                <h1>HOÀNG MINH TRÍ</h1>
+                <p class="role">2004 — An Giang</p>
+            </div>
+            <div class="contact">
+                <a href="mailto:mtridev352@gmail.com">mtridev352@gmail.com</a>
+                <a href="https://github.com/mtrideveloper">github.com/mtrideveloper</a>
+                <a href="https://trik81234.github.io/" target="_blank" rel="noopener noreferrer">trik81234.github.io</a>
+            </div>
+        </header>
+
+        <div class="cv-columns">
+            <aside>
+                <section class="education">
+                    <h2>Học vấn</h2>
+                    <h3>Đại Học Kỹ Thuật – Công Nghệ Cần Thơ (CTUT)</h3>
+                    <p><strong>Ngành:</strong> Kỹ Thuật Phần Mềm</p>
+                    <p><strong>GPA:</strong> 3.4/4</p>
+                </section>
+
+                <section>
+                    <h2>Công nghệ</h2>
+                    <div class="stack-group">
+                        <div class="skill-group">
+                            <h3>Backend</h3>
+                            <p>Java Spring, FFmpeg</p>
+                        </div>
+                        <div class="skill-group">
+                            <h3>Frontend</h3>
+                            <p>Next.js</p>
+                        </div>
+                        <div class="skill-group">
+                            <h3>Hạ tầng và dữ liệu</h3>
+                            <p>Cloudflare R2, Docker, MongoDB</p>
+                        </div>
+                        <div class="skill-group">
+                            <h3>Công cụ</h3>
+                            <p>Git, GitHub, FastAPI Python</p>
+                        </div>
+                    </div>
+
+                    <div class="stack-group">
+                        <div class="skill-group">
+                            <h3>Theme và plugin</h3>
+                            <p>Theme Astra, WooCommerce, Sepay Gateway, Code Snippets.</p>
+                        </div>
+                        <div class="skill-group">
+                            <h3>Hosting và cơ sở dữ liệu</h3>
+                            <p>InfinityFree, PHPMyAdmin, MySQL.</p>
+                        </div>
+                    </div>
+
+                    <div class="stack-group">
+                        <div class="skill-group">
+                            <h3>Thiết bị</h3>
+                            <p>ESP32, cảm biến vân tay AS608 (UART), LCD I2C, nút bấm, còi báo</p>
+                        </div>
+                        <div class="skill-group">
+                            <h3>Kết nối và dữ liệu</h3>
+                            <p>Wi-Fi, REST API</p>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <div>
+                <section>
+                    <h2>Testing</h2>
+                    <article class="project">
+                        <div class="project-heading">
+                            <h3>Kiểm thử website dr.net.vn</h3>
+                            <span class="project-meta">2026</span>
+                        </div>
+                        <div class="project-copy">
+                            <p><strong>Thủ công:</strong> Viết test case cho User và Admin, ghi nhận và báo cáo lỗi, kiểm thử hồi
+                                quy.</p>
+                            <p><strong>Tự động:</strong> Chạy test case đăng nhập và test UI bằng Playwright và JUnit 5; Dùng JMeter load/stress test với user ảo,
+                                phát hiện server chuyển hướng về trang chủ sau 7 request đăng nhập liên tiếp.</p>
+                        </div>
+                    </article>
+                </section>
+                <section>
+                    <h2>Web</h2>
+                    <article class="project">
+                        <div class="project-heading">
+                            <h3>Noname — Website Âm Thanh Của Bạn</h3>
+                            <span class="project-meta">2026</span>
+                        </div>
+                        <a class="project-link" href="https://msound.vercel.app/">msound.vercel.app</a>
+                        <div class="project-copy">
+                            <p><strong>Nền tảng:</strong> Nghe và chia sẻ âm thanh ngắn; tìm kiếm âm thanh/người dùng,
+                                đăng tải, phát, yêu thích, lưu âm thanh, tạo playlist và theo dõi người đăng. Hỗ trợ
+                                quyền truy cập linh hoạt cho âm thanh và playlist.</p>
+                            <p><strong>Xác thực và bảo mật:</strong> Google/GitHub OAuth2 và JWT; quản lý phiên đăng
+                                nhập; có thể đăng xuất phiên từ xa khác sau khi xác thực PIN.</p>
+                            <p><strong>Thống kê:</strong> Ghi nhận tiến độ, hoàn tất, bỏ qua, lượt nghe, thời lượng và
+                                tỷ lệ giữ chân.</p>
+                            <p><strong>Gợi ý cá nhân hóa:</strong> Content-based từ lịch sử nghe, lượt thích và
+                                playlist; dùng âm thanh phổ biến làm phương án dự phòng.</p>
+                            <p><strong>Giao diện:</strong> Dark/Light mode tự động theo thiết bị, responsive trên PC,
+                                tablet và điện thoại.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <section>
+                    <h2>WordPress</h2>
+                    <article class="project">
+                        <div class="project-heading">
+                            <h3>Website Thương mại điện tử bán giày</h3>
+                            <span class="project-meta">5 thành viên</span>
+                        </div>
+                        <a class="project-link" href="https://motionlab.page.gd/tmdt-wordpress/">
+                            motionlab.page.gd/tmdt-wordpress
+                        </a>
+                        <div class="project-copy">
+                            <p><strong>Giao diện:</strong> Thiết kế header bar, trang cửa hàng và trang chi tiết sản
+                                phẩm.</p>
+                            <p><strong>Tìm kiếm:</strong> Thêm giao diện gợi ý và lịch sử xem sản phẩm trên thanh tìm
+                                kiếm.</p>
+                            <p><strong>Tương tác:</strong> Nhúng chức năng live chat hỗ trợ tư vấn trực tuyến.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <section>
+                    <h2>IoT</h2>
+                    <article class="project">
+                        <div class="project-heading">
+                            <h3>Hệ thống điểm danh vân tay</h3>
+                            <span class="project-meta">5 thành viên</span>
+                        </div>
+                        <a class="project-link"
+                            href="https://trik81234.github.io/iot/finger-print-system-v3.2.result.pdf">
+                            Xem tài liệu dự án (PDF)
+                        </a>
+                        <div class="project-copy">
+                            <p><strong>Nghiên cứu:</strong> Tìm hiểu nguyên lý hoạt động của ESP32 và cảm biến vân tay
+                                AS608.</p>
+                            <p><strong>Backend:</strong> Hỗ trợ xây dựng logic đăng ký và điểm danh bằng vân tay.</p>
+                        </div>
+                    </article>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const downloadPdfButton = document.getElementById('download-pdf-button');
+        const pdfStatus = document.getElementById('pdf-status');
+
+        downloadPdfButton.addEventListener('click', async () => {
+            downloadPdfButton.disabled = true;
+            downloadPdfButton.textContent = 'Đang tạo PDF...';
+            pdfStatus.hidden = false;
+            pdfStatus.textContent = 'Đang tạo PDF và giữ các liên kết có thể nhấp.';
+
+            try {
+                if (!window.html2canvas || !window.jspdf || !window.jspdf.jsPDF) {
+                    throw new Error('Không tải được thư viện tạo PDF. Hãy kiểm tra kết nối mạng rồi thử lại.');
+                }
+
+                await document.fonts.ready;
+
+                const sheet = document.querySelector('.sheet');
+                const sheetRect = sheet.getBoundingClientRect();
+                const canvas = await window.html2canvas(sheet, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#ffffff'
+                });
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+                const pageWidth = 210;
+                const pageHeight = 297;
+                const scaleX = pageWidth / sheetRect.width;
+                const scaleY = pageHeight / sheetRect.height;
+
+                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, pageWidth, pageHeight, undefined, 'FAST');
+
+                sheet.querySelectorAll('a[href]').forEach((link) => {
+                    Array.from(link.getClientRects()).forEach((rect) => {
+                        if (!rect.width || !rect.height) return;
+
+                        pdf.link(
+                            (rect.left - sheetRect.left) * scaleX,
+                            (rect.top - sheetRect.top) * scaleY,
+                            rect.width * scaleX,
+                            rect.height * scaleY,
+                            { url: link.href }
+                        );
+                    });
+                });
+
+                pdf.save('CV-Hoang-Minh-Tri-SE.pdf');
+                pdfStatus.textContent = 'Đã tạo PDF với các liên kết có thể nhấp.';
+            } catch (error) {
+                const message = error instanceof Error ? error.message : String(error);
+                pdfStatus.textContent = `Không thể tạo PDF: ${message}`;
+                console.error('Không thể tạo PDF CV:', error);
+            } finally {
+                downloadPdfButton.disabled = false;
+                downloadPdfButton.textContent = 'Lưu PDF';
+            }
+        });
+    </script>
+</body>
+
+</html>

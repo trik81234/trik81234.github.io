@@ -33,44 +33,6 @@
             display: none;
         }
 
-        /* Khung trang A4 cố định dành cho xuất PDF */
-        .pdf-page {
-            width: 794px;
-            height: 1122px;
-            padding: 40px 44px;
-            background-color: #ffffff;
-            color: #171717;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        }
-
-        @media print {
-            @page {
-                size: A4 portrait;
-                margin: 0;
-            }
-
-            body>*:not(#pdf-print-fallback) {
-                display: none !important;
-            }
-
-            #pdf-print-fallback {
-                display: block !important;
-            }
-
-            .pdf-page {
-                page-break-after: always;
-                break-after: page;
-            }
-
-            .pdf-page:last-child {
-                page-break-after: auto;
-                break-after: auto;
-            }
-        }
     </style>
 </head>
 
@@ -158,13 +120,14 @@
                         class="nav-underline pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-sky-500 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
                 </button>
 
-                <!-- IoT -->
+                <!-- IoT
                 <button type="button" data-role="iot"
                     class="role-btn nav-tab relative group h-full inline-flex items-center px-3 font-medium transition-colors">
                     <span>IoT</span>
                     <span
                         class="nav-underline pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-sky-500 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
                 </button>
+                -->
 
                 <span class="h-4 w-px bg-neutral-200 dark:bg-neutral-700 mx-2" aria-hidden="true"></span>
 
@@ -251,6 +214,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
                             </svg>
                         </button>
+                        <!-- IoT
                         <button type="button" role="menuitemradio" aria-checked="false" data-role="iot"
                             class="role-btn mobile-role-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
                             <span class="item-title flex-1 min-w-0 text-sm font-medium">IoT</span>
@@ -259,6 +223,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
                             </svg>
                         </button>
+                        -->
                         <div class="border-t border-neutral-200 dark:border-neutral-700 my-1"></div>
                         <!-- Tải PDF (Mobile) -->
                         <button type="button" role="menuitem" aria-label="Tải PDF dạng PDF"
@@ -450,14 +415,6 @@
 
     </main>
 
-    <!-- Vùng render PDF ẩn (mỗi vị trí 1 trang A4, có bộ khung cố định, không ảnh, không badge) -->
-    <div id="pdf-render-stage" aria-hidden="true"
-        style="position: fixed; left: -10000px; top: 0; width: 794px; background: #ffffff; color: #171717; z-index: -1; pointer-events: none;">
-    </div>
-
-    <!-- Vùng dự phòng khi dùng window.print() -->
-    <div id="pdf-print-fallback" class="hidden"></div>
-
     <!-- Modal xem ảnh toàn màn hình -->
     <div id="image-modal" role="dialog" aria-modal="true" aria-label="Xem ảnh kích thước lớn"
         class="hidden fixed inset-0 z-50 bg-neutral-950/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 print:hidden">
@@ -495,7 +452,7 @@
         </button>
     </div>
 
-    <!-- Modal xem tài liệu PDF IoT -->
+    <!-- Modal xem tài liệu PDF IoT
     <div id="iot-pdf-modal" role="dialog" aria-modal="true" aria-labelledby="iot-pdf-modal-title"
         class="hidden fixed inset-0 z-50 bg-neutral-950/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 print:hidden">
         <div class="flex h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-lg border border-neutral-700 bg-white shadow-xl dark:bg-neutral-900">
@@ -513,6 +470,7 @@
                 class="min-h-0 w-full flex-1"></iframe>
         </div>
     </div>
+    -->
 
     <script>
         // Giữ nguyên badge khi xem trực tiếp trên web
@@ -925,7 +883,7 @@
                 ]
             },
 
-            iot: {
+            /* IoT: {
                 roleTitle: 'IoT Developer',
                 skills: `
             <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
@@ -1005,7 +963,7 @@ bool late = scanned &gt;= attendanceBatch.closesAt;</code></pre>
             </article>
         `,
                 gallery: []
-            }
+            } */
         };
 
         const dropdownWrapper = document.getElementById('testing-dropdown');
@@ -1040,9 +998,6 @@ bool late = scanned &gt;= attendanceBatch.closesAt;</code></pre>
         const modalCloseBtn = document.getElementById('modal-close-btn');
         const modalPrevBtn = document.getElementById('modal-prev-btn');
         const modalNextBtn = document.getElementById('modal-next-btn');
-        const iotPdfModalEl = document.getElementById('iot-pdf-modal');
-        const iotPdfModalCloseBtn = document.getElementById('iot-pdf-modal-close-btn');
-
         let currentGalleryImages = [];
         let currentModalIndex = 0;
 
@@ -1234,7 +1189,7 @@ bool late = scanned &gt;= attendanceBatch.closesAt;</code></pre>
             if (e.target === imageModalEl) closeImageModal();
         });
 
-        function openIotPdfModal() {
+        /* function openIotPdfModal() {
             iotPdfModalEl.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
             iotPdfModalCloseBtn.focus();
@@ -1251,12 +1206,9 @@ bool late = scanned &gt;= attendanceBatch.closesAt;</code></pre>
         iotPdfModalCloseBtn.addEventListener('click', closeIotPdfModal);
         iotPdfModalEl.addEventListener('click', (e) => {
             if (e.target === iotPdfModalEl) closeIotPdfModal();
-        });
+        }); */
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && !iotPdfModalEl.classList.contains('hidden')) {
-                closeIotPdfModal();
-            }
             if (imageModalEl.classList.contains('hidden')) return;
             if (e.key === 'Escape') closeImageModal();
             if (e.key === 'ArrowLeft') stepModal(-1);
@@ -1337,67 +1289,6 @@ bool late = scanned &gt;= attendanceBatch.closesAt;</code></pre>
             btn.addEventListener('click', () => renderRole(btn.dataset.role));
         });
 
-        // Tạo HTML cho 1 trang A4 có bộ khung cố định (không ảnh, không badge)
-        function buildPdfPageHtml(roleKey) {
-            const data = cvContent[roleKey];
-            const cleanSkills = data.skills
-                .replace(/class="[^"]*"/g, 'style="padding-left: 10px; border-left: 2px solid #e5e5e5; margin-bottom: 10px;"')
-                .replace(/<h3[^>]*>/g, '<h3 style="font-weight: 600; font-size: 12px; margin: 0 0 2px 0;">')
-                .replace(/<p[^>]*>/g, '<p style="font-size: 11.5px; line-height: 1.5; margin: 0;">');
-
-            return `
-                <section class="pdf-page">
-                    <!-- Header cố định -->
-                    <header style="padding-bottom: 16px; border-bottom: 1px solid #e5e5e5; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
-                        <div>
-                            <h1 style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: #171717;">HOÀNG MINH TRÍ</h1>
-                            <p style="font-size: 16px; font-weight: 500; color: #0ea5e9; margin: 4px 0 0 0;">${data.roleTitle}</p>
-                        </div>
-                        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 11.5px; color: #171717;">
-                            <span style="display: inline-flex; align-items: center; gap: 6px;">
-                                Năm sinh: 2004
-                            </span>
-                            <span style="display: inline-flex; align-items: center; gap: 6px;">
-                                Email: mtridev352@gmail.com
-                            </span>
-                            <span style="display: inline-flex; align-items: center; gap: 6px;">
-                                Profile: github.com/mtrideveloper
-                            </span>
-                            <span style="display: inline-flex; align-items: center; gap: 6px;">
-                                Instagram: instagram.com/_mtri433
-                            </span>
-                        </div>
-                    </header>
-
-                    <!-- Thân 2 cột cố định -->
-                    <div style="display: grid; grid-template-columns: 32% 1fr; gap: 24px; padding-top: 20px; flex: 1;">
-                        <!-- Cột trái -->
-                        <aside style="border-right: 1px solid #e5e5e5; padding-right: 20px; display: flex; flex-direction: column; gap: 20px;">
-                            <section>
-                                <h2 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0ea5e9; margin: 0 0 10px 0;">Công nghệ</h2>
-                                <div>${cleanSkills}</div>
-                            </section>
-
-                            <section style="padding-top: 16px; border-top: 1px solid #e5e5e5;">
-                                <h2 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0ea5e9; margin: 0 0 8px 0;">Học vấn</h2>
-                                <div style="font-size: 11.5px; line-height: 1.5;">
-                                    <h3 style="font-weight: 700; font-size: 12px; margin: 0 0 3px 0;">Đại Học Kỹ Thuật – Công Nghệ Cần Thơ (CTUT)</h3>
-                                    <p style="margin: 0 0 2px 0;"><strong>Ngành:</strong> Kỹ Thuật Phần Mềm</p>
-                                    <p style="margin: 0;"><strong>GPA: </strong>3.4/4</p>
-                                </div>
-                            </section>
-                        </aside>
-
-                        <!-- Cột phải -->
-                        <div>
-                            <h2 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #0ea5e9; margin: 0 0 12px 0;">${data.experienceHeading}</h2>
-                            ${data.pdfExperience}
-                        </div>
-                    </div>
-                </section>
-            `;
-        }
-
         // Cập nhật trạng thái thanh tiến trình loading trên nút Tải PDF
         function setDownloadProgress(isLoading, percent = 0) {
             const downloadButtons = document.querySelectorAll('.download-cv-btn');
@@ -1423,73 +1314,78 @@ bool late = scanned &gt;= attendanceBatch.closesAt;</code></pre>
             spinners.forEach((el) => el.classList.toggle('hidden', !isLoading));
         }
 
-        // Xuất toàn bộ 6 vị trí thành 6 trang PDF A4
-        async function exportAllRolesToPdf() {
-            const roleOrder = ['web', 'internship', 'agentic-test', 'game', 'wordpress', 'iot'];
-            const allPagesHtml = roleOrder.map((key) => buildPdfPageHtml(key)).join('');
-
-            // closeDropdown();
-            // closeMobileNav();
-
-            // Dự phòng nếu thư viện CDN chưa tải được
-            if (typeof window.html2canvas === 'undefined' || typeof window.jspdf === 'undefined') {
-                const printFallbackEl = document.getElementById('pdf-print-fallback');
-                printFallbackEl.innerHTML = allPagesHtml;
-                window.print();
-                return;
-            }
-
+        // Xuất PDF từ nội dung CV rút gọn trong cv-shorten.html
+        async function exportShortCvToPdf() {
             setDownloadProgress(true, 10);
-
-            const stageEl = document.getElementById('pdf-render-stage');
-            stageEl.innerHTML = allPagesHtml;
+            const frame = document.createElement('iframe');
+            frame.title = 'Nội dung CV rút gọn';
+            frame.style.cssText = 'position: fixed; left: -10000px; top: 0; width: 900px; height: 1200px; border: 0;';
 
             try {
-                if (document.fonts && document.fonts.ready) {
-                    await document.fonts.ready;
+                if (typeof window.html2canvas === 'undefined' || typeof window.jspdf === 'undefined') {
+                    throw new Error('Không tải được thư viện tạo PDF. Hãy kiểm tra kết nối mạng rồi thử lại.');
                 }
 
+                await new Promise((resolve, reject) => {
+                    frame.addEventListener('load', resolve, { once: true });
+                    frame.addEventListener('error', () => reject(new Error('Không thể tải cv-shorten.html.')), { once: true });
+                    frame.src = new URL('cv-shorten.html', window.location.href).href;
+                    document.body.appendChild(frame);
+                });
+
+                const frameDocument = frame.contentDocument;
+                const sheet = frameDocument && frameDocument.querySelector('.sheet');
+                if (!sheet) throw new Error('Không tìm thấy nội dung CV trong cv-shorten.html.');
+
+                if (frameDocument.fonts && frameDocument.fonts.ready) {
+                    await frameDocument.fonts.ready;
+                }
+
+                setDownloadProgress(true, 35);
+                const sheetRect = sheet.getBoundingClientRect();
+                const canvas = await window.html2canvas(sheet, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#ffffff'
+                });
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF({
                     orientation: 'portrait',
                     unit: 'mm',
                     format: 'a4'
                 });
+                const scaleX = 210 / sheetRect.width;
+                const scaleY = 297 / sheetRect.height;
+                pdf.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, 210, 297, undefined, 'FAST');
 
-                const pageElements = stageEl.querySelectorAll('.pdf-page');
-                const totalPages = pageElements.length;
+                sheet.querySelectorAll('a[href]').forEach((link) => {
+                    Array.from(link.getClientRects()).forEach((rect) => {
+                        if (!rect.width || !rect.height) return;
 
-                for (let i = 0; i < totalPages; i++) {
-                    setDownloadProgress(true, Math.round(15 + (i / totalPages) * 75));
-
-                    const canvas = await window.html2canvas(pageElements[i], {
-                        scale: 2,
-                        useCORS: true,
-                        backgroundColor: '#ffffff',
-                        width: 794,
-                        height: 1122
+                        pdf.link(
+                            (rect.left - sheetRect.left) * scaleX,
+                            (rect.top - sheetRect.top) * scaleY,
+                            rect.width * scaleX,
+                            rect.height * scaleY,
+                            { url: link.href }
+                        );
                     });
-
-                    const imgData = canvas.toDataURL('image/png');
-                    if (i > 0) pdf.addPage('a4', 'portrait');
-                    pdf.addImage(imgData, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
-                }
+                });
 
                 setDownloadProgress(true, 100);
-                pdf.save('CV-Hoang-Minh-Tri.pdf');
+                pdf.save('CV-Hoang-Minh-Tri-SE.pdf');
             } catch (error) {
-                console.error('Lỗi khi tạo PDF:', error);
-                const printFallbackEl = document.getElementById('pdf-print-fallback');
-                printFallbackEl.innerHTML = allPagesHtml;
-                window.print();
+                const message = error instanceof Error ? error.message : String(error);
+                console.error('Không thể tạo PDF CV:', error);
+                window.alert(`Không thể tạo PDF: ${message}`);
             } finally {
-                stageEl.innerHTML = '';
+                frame.remove();
                 setTimeout(() => setDownloadProgress(false, 0), 300);
             }
         }
 
         document.querySelectorAll('.download-cv-btn').forEach((btn) => {
-            btn.addEventListener('click', exportAllRolesToPdf);
+            btn.addEventListener('click', exportShortCvToPdf);
         });
 
         renderRole('web');
