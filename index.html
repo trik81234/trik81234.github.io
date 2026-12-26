@@ -104,6 +104,14 @@
                         class="nav-underline pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-sky-500 origin-center scale-x-100 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
                 </button>
 
+                <!-- HIS -->
+                <button type="button" data-role="his"
+                    class="role-btn nav-tab relative group h-full inline-flex items-center px-3 font-medium transition-colors">
+                    <span>HIS</span>
+                    <span
+                        class="nav-underline pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-sky-500 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out"></span>
+                </button>
+
                 <!-- Game -->
                 <button type="button" data-role="game"
                     class="role-btn nav-tab relative group h-full inline-flex items-center px-3 font-medium transition-colors">
@@ -193,6 +201,14 @@
                         <button type="button" role="menuitemradio" aria-checked="false" data-role="web"
                             class="role-btn mobile-role-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
                             <span class="item-title flex-1 min-w-0 text-sm font-medium">Web</span>
+                            <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
+                                fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </button>
+                        <button type="button" role="menuitemradio" aria-checked="false" data-role="his"
+                            class="role-btn mobile-role-item w-full flex items-center gap-3 px-2.5 py-2 rounded-md text-left hover:bg-gray-100 dark:hover:bg-neutral-700 transition-colors">
+                            <span class="item-title flex-1 min-w-0 text-sm font-medium">HIS</span>
                             <svg class="item-check w-4 h-4 text-sky-500 shrink-0 opacity-0 transition-opacity"
                                 fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5" />
@@ -363,6 +379,7 @@
                         <h3 class="font-bold">Đại Học Kỹ Thuật – Công Nghệ Cần Thơ (CTUT)</h3>
                         <p><span class="font-semibold">Ngành:</span> Kỹ Thuật Phần Mềm</p>
                         <p><span class="font-semibold">GPA: </span>3.4/4</p>
+                        <p><span class="font-semibold">Tuyệt chiêu:</span> Biết sử dụng công cụ AI trong công việc</p>
                     </div>
                 </section>
             </aside>
@@ -519,8 +536,8 @@
                 <div class="space-y-2 text-sm leading-relaxed text-justify">
                     <p><span class="font-semibold">Chức năng nền tảng:</span> Xây dựng nền tảng nghe và chia sẻ âm thanh ngắn với tìm kiếm âm thanh/người dùng; Đăng tải, phát, yêu thích và lưu âm thanh; Tạo playlist; Theo dõi người đăng khác. Chủ sở hữu kiểm soát quyền truy cập từng âm thanh (công khai, người theo dõi, người được chọn hoặc loại trừ) và quyền private/public cho playlist.</p>
                     <p><span class="font-semibold">Xác thực và bảo mật:</span> Tích hợp ${badge('Google/GitHub OAuth2')}, cấp JWT qua HttpOnly Cookie và hỗ trợ ${badge('Refresh Token')}; cho phép xem phiên hiện tại cùng các phiên đăng nhập khác (thiết bị, trình duyệt, IP, thời gian và trạng thái), rồi đăng xuất từng phiên hoặc tất cả phiên khác sau khi xác thực PIN.</p>
-                    <p><span class="font-semibold">Thống kê:</span> Ghi nhận phiên nghe, tiến độ, hoàn tất, bỏ qua, lượt nghe, thời lượng nghe, tương tác và tỷ lệ giữ chân. Studio tổng hợp thống kê tổng quan, theo từng âm thanh và theo giai đoạn 7 ngày, 30 ngày, 90 ngày, 1 năm hoặc từ trước tới nay.</p>
-                    <p><span class="font-semibold">Gợi ý cá nhân hóa:</span> Xây dựng gợi ý ${badge('Content-based')} từ lịch sử nghe, lượt thích, playlist và nội dung; dùng âm thanh phổ biến làm phương án dự phòng khi thiếu dữ liệu. Kết hợp ${badge('FastAPI Python')} với ${badge('ONNX')} (phù hợp với môi trường triển khai miễn phí trên Render) để tạo embedding 384 chiều chuẩn hóa từ metadata và tính độ tương đồng Cosine.</p>
+                    <p><span class="font-semibold">Thống kê:</span> Ghi nhận phiên nghe, tiến độ, hoàn tất, bỏ qua, lượt nghe, thời lượng nghe, tương tác. Studio tổng hợp thống kê tổng quan, theo từng âm thanh và theo giai đoạn 7 ngày, 30 ngày, 90 ngày, 1 năm hoặc từ trước tới nay.</p>
+                    <p><span class="font-semibold">Gợi ý cá nhân hóa:</span> Xây dựng gợi ý ${badge('Content-based')} từ lịch sử nghe, lượt thích, playlist và nội dung; dùng âm thanh được nghe nhiều nhất khi quá ít ứng viên khi thiếu dữ liệu. Kết hợp ${badge('FastAPI Python')} với ${badge('ONNX')} (phù hợp với môi trường triển khai miễn phí trên Render) để tạo embedding 384 chiều chuẩn hóa từ metadata và tính độ tương đồng Cosine.</p>
                     <p><span class="font-semibold">Giao diện:</span> Dark/light tùy vào thiết bị và đáp ứng trên màn hình PC, tablet và điện thoại.</p>
                 </div>
             </article>
@@ -535,8 +552,8 @@
                 <div style="font-size: 12px; line-height: 1.6; text-align: justify; display: flex; flex-direction: column; gap: 8px;">
                     <p style="margin: 0;"><strong>Chức năng nền tảng:</strong> Nền tảng nghe và chia sẻ âm thanh ngắn hỗ trợ tìm kiếm âm thanh/người dùng; đăng tải, phát, yêu thích, lưu âm thanh, tạo playlist và theo dõi người đăng. Kiểm soát quyền truy cập từng âm thanh (công khai, người theo dõi, người được chọn/loại trừ) và quyền private/public cho playlist.</p>
                     <p style="margin: 0;"><strong>Xác thực &amp; bảo mật:</strong> Tích hợp ${pdfBadge('Google/GitHub OAuth2')}, cấp JWT qua HttpOnly Cookie và ${pdfBadge('Refresh Token')}; quản lý phiên đăng nhập theo thiết bị, trình duyệt, IP, thời gian và hỗ trợ đăng xuất từng phiên hoặc tất cả phiên khác sau khi xác thực PIN.</p>
-                    <p style="margin: 0;"><strong>Thống kê:</strong> Ghi nhận tiến độ, hoàn tất, bỏ qua, lượt nghe, thời lượng và tỷ lệ giữ chân. Studio tổng hợp số liệu tổng quan và theo từng âm thanh qua các mốc 7 ngày, 30 ngày, 90 ngày, 1 năm hoặc toàn thời gian.</p>
-                    <p style="margin: 0;"><strong>Gợi ý cá nhân hóa:</strong> Xây dựng gợi ý ${pdfBadge('Content-based')} từ lịch sử nghe, lượt thích, playlist; dùng âm thanh phổ biến làm phương án dự phòng. Kết hợp ${pdfBadge('FastAPI Python')} với ${pdfBadge('ONNX')} (tối ưu cho môi trường Render miễn phí) tạo embedding 384 chiều chuẩn hóa từ metadata và tính độ tương đồng Cosine.</p>
+                    <p style="margin: 0;"><strong>Thống kê:</strong> Ghi nhận tiến độ, hoàn tất, bỏ qua, lượt nghe, thời lượng. Studio tổng hợp số liệu tổng quan và theo từng âm thanh qua các mốc 7 ngày, 30 ngày, 90 ngày, 1 năm hoặc toàn thời gian.</p>
+                    <p style="margin: 0;"><strong>Gợi ý cá nhân hóa:</strong> Xây dựng gợi ý ${pdfBadge('Content-based')} từ lịch sử nghe, lượt thích, playlist; dùng âm thanh được nghe nhiều nhất khi quá ít ứng viên. Kết hợp ${pdfBadge('FastAPI Python')} với ${pdfBadge('ONNX')} (tối ưu cho môi trường Render miễn phí) tạo embedding 384 chiều chuẩn hóa từ metadata và tính độ tương đồng Cosine.</p>
                     <p style="margin: 0;"><strong>Giao diện:</strong> Hỗ trợ Dark/Light mode tự động theo thiết bị và thiết kế responsive cho PC, tablet và điện thoại.</p>
                 </div>
             </article>
@@ -564,12 +581,59 @@
                 ]
             },
 
+            his: {
+                roleTitle: 'Software Developer',
+                skills: `
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Server</h3>
+                <p class="leading-relaxed">ASP.NET Web Forms, .NET Framework 4.8</p>
+            </div>
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Client</h3>
+                <p class="leading-relaxed">Tailwind CSS, JavaScript</p>
+            </div>            
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Cơ sở dữ liệu</h3>
+                <p class="leading-relaxed">PostgreSQL</p>
+            </div>
+            <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
+                <h3 class="font-semibold mb-1">Xác thực</h3>
+                <p class="leading-relaxed">Forms Authentication, phân quyền theo vai trò</p>
+            </div>
+        `,
+                experienceHeading: 'HIS Mini',
+                experience: `
+            <article class="pl-4 border-l-2 border-sky-500">
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 pb-2">
+                    <h3 class="text-base font-bold">Mini HIS — Phần mềm quản lý khám bệnh</h3>
+                    <span class="text-xs font-semibold text-sky-500 shrink-0">2026</span>
+                </div>
+                <a href="https://minihis-demo.somee.com/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 text-sm text-foreground hover:text-sky-500 hover:underline transition-colors mb-3">
+                    <svg class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    </svg>
+                    <span>minihis-demo.somee.com</span>
+                </a>
+                <div class="space-y-2 text-sm leading-relaxed text-justify">
+                    <p><span class="font-semibold">Quy trình khám:</span> Tiếp đón, tạo hồ sơ bệnh nhân theo hàng đợi; theo dõi lượt khám các khâu lâm sàng, cận lâm sàng, thu viện phí và cấp thuốc.</p>
+                    <p><span class="font-semibold">Hồ sơ và điều trị:</span> Ghi nhận sinh hiệu, triệu chứng, chẩn đoán theo ICD-10; chỉ định dịch vụ, cập nhật kết quả, kê đơn và cảnh báo dị ứng hoạt chất thuốc.</p>
+                    <p><span class="font-semibold">Viện phí và dược:</span> Tổng hợp chi phí, lập hóa đơn.</p>
+                    <p><span class="font-semibold">Báo cáo:</span> Dashboard thống kê lượt khám, doanh thu, dịch vụ, thuốc và chẩn đoán.</p>
+                    <p><span class="font-semibold">Tài khoản test:</span> reception, doctor, lab, cashier, pharmacist, admin; <span class="font-semibold">mật khẩu:</span> 123456.</p>
+                </div>
+            </article>
+        `,
+                gallery: []
+            },
+
             'internship': {
                 roleTitle: 'Software Tester',
                 skills: `
             <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
                 <h3 class="font-semibold mb-1">Automation Testing</h3>
-                <p class="leading-relaxed">Playwright (Java), JUnit 5, Apache Maven.</p>
+                <p class="leading-relaxed">Playwright Java, JUnit 5, Apache Maven.</p>
             </div>
             <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
                 <h3 class="font-semibold mb-1">Performance Testing</h3>
@@ -577,14 +641,14 @@
             </div>
             <div class="pl-3 border-l-2 border-neutral-200 dark:border-neutral-700">
                 <h3 class="font-semibold mb-1">Công cụ</h3>
-                <p class="leading-relaxed">Java, Postman, Git và GitHub.</p>
+                <p class="leading-relaxed">Postman, Git và GitHub.</p>
             </div>
         `,
                 experienceHeading: 'Kinh nghiệm thực tập',
                 experience: `
             <article class="pl-4 border-l-2 border-sky-500">
                 <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 pb-3">
-                    <h3 class="text-base font-bold">Kiểm thử website dr.net.vn</h3>
+                    <h3 class="text-base font-bold">Kiểm thử website dr.net.vn cho công ty</h3>
                     <span class="text-xs font-semibold text-sky-500 shrink-0">06/2026</span>
                 </div>
 
@@ -627,7 +691,7 @@
                 pdfExperience: `
             <article style="padding-left: 14px; border-left: 2px solid #0ea5e9;">
                 <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 8px;">
-                    <h3 style="font-size: 14px; font-weight: 700; margin: 0;">Kiểm thử website dr.net.vn</h3>
+                    <h3 style="font-size: 14px; font-weight: 700; margin: 0;">Kiểm thử website dr.net.vn cho công ty</h3>
                     <span style="font-size: 11px; font-weight: 600; color: #0ea5e9;">06/2026</span>
                 </div>
                 <div style="font-size: 12px; line-height: 1.6; text-align: justify; display: flex; flex-direction: column; gap: 9px;">
@@ -1373,7 +1437,7 @@ bool late = scanned &gt;= attendanceBatch.closesAt;</code></pre>
                 });
 
                 setDownloadProgress(true, 100);
-                pdf.save('CV-Hoang-Minh-Tri-SE.pdf');
+                pdf.save('Hoang-Minh-Tri-CV.pdf');
             } catch (error) {
                 const message = error instanceof Error ? error.message : String(error);
                 console.error('Không thể tạo PDF CV:', error);
